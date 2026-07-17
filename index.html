@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samruk TS Auditor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#top"><span class="brand-mark">S</span><span>Samruk<br><b>TS Auditor</b></span></a>
+    <nav>
+      <a class="nav-link active" href="#top"><span>▦</span> Проверка ТС</a>
+      <a class="nav-link" href="#results"><span>◈</span> Замечания <b id="navCount" class="count">0</b></a>
+      <a class="nav-link" href="#history"><span>◷</span> История проверок</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="status-dot"></span> Система готова к работе</div>
+  </aside>
+
+  <main id="top">
+    <header class="topbar">
+      <div><p class="eyebrow">АВТОМАТИЗИРОВАННЫЙ КОНТРОЛЬ</p><h1>Проверка технической спецификации</h1></div>
+      <div class="user"><span class="avatar">АС</span><span><b>Администратор</b><small>Специалист по закупкам</small></span></div>
+    </header>
+
+    <section class="intro"><div><h2>Проверьте ТС до публикации закупки</h2><p>Выявим ограничивающие требования, ошибки кодов ЕНС ТРУ и подготовим юридически обоснованные рекомендации.</p></div><div class="intro-icon">✓</div></section>
+
+    <section class="workflow">
+      <div class="step done"><span>1</span><div><b>Нормативная база</b><small>Порядок и ЕНС ТРУ</small></div></div><i></i>
+      <div class="step active"><span>2</span><div><b>Техническая спецификация</b><small>Введите или загрузите текст</small></div></div><i></i>
+      <div class="step"><span>3</span><div><b>Результаты проверки</b><small>Замечания и отчёт</small></div></div>
+    </section>
+
+    <section class="grid two">
+      <article class="card upload-card"><div class="card-head"><div><span class="icon-box">⌁</span><h3>Порядок закупок</h3></div><span id="orderBadge" class="pill neutral">Не загружен</span></div><p>Загрузите нормативный документ в формате DOCX для формирования ссылок на пункты Порядка.</p><label class="file-zone" for="orderFile"><input id="orderFile" type="file" accept=".doc,.docx" hidden><span class="upload-icon">⇧</span><b>Выберите файл DOCX</b><small>или перетащите его сюда</small></label><div id="orderName" class="file-name" aria-live="polite"></div></article>
+      <article class="card upload-card"><div class="card-head"><div><span class="icon-box teal">▤</span><h3>База ЕНС ТРУ</h3></div><span id="entruBadge" class="pill neutral">Не загружена</span></div><p>Поддерживаются файлы Excel, CSV и XML с классификатором товаров, работ и услуг.</p><label class="file-zone" for="entruFile"><input id="entruFile" type="file" accept=".xlsx,.xls,.csv,.xml" hidden><span class="upload-icon">⇧</span><b>Выберите файл базы</b><small>Excel, CSV или XML</small></label><div id="entruName" class="file-name" aria-live="polite"></div></article>
+    </section>
+
+    <section class="card specification">
+      <div class="card-head"><div><span class="icon-box violet">✦</span><h3>Техническая спецификация</h3></div><span id="wordCount" class="muted">0 слов</span></div>
+      <p>Вставьте текст ТС или загрузите документ. Максимальный объём — до 200 страниц.</p>
+      <textarea id="specText" placeholder="Например: Поставка ноутбуков марки Apple MacBook Pro 14, с процессором Apple M3 Pro, оперативной памятью не менее 36 ГБ…"></textarea>
+      <div class="spec-actions"><label class="text-file" for="textFile"><input id="textFile" type="file" accept=".txt,.md" hidden>＋ Загрузить текстовый файл</label><button id="clearBtn" class="button ghost">Очистить</button></div>
+    </section>
+
+    <section class="card procurement-card"><div class="card-head"><div><span class="icon-box amber">◉</span><h3>Предмет закупки</h3></div><button id="openProcurementBtn" class="button ghost">Заполнить данные</button></div><p id="procurementPreview">Укажите предмет закупки, чтобы подготовить доработанную редакцию технической спецификации.</p></section>
+    <section class="analysis-card"><div><span class="analysis-kicker">AI-АНАЛИЗ</span><h2>Готовы проверить спецификацию?</h2><p>Система проанализирует текст на признаки ограничения конкуренции и сопоставит его с кодами ЕНС ТРУ.</p></div><button id="analyzeBtn" class="button primary">Проверить техническую спецификацию <span>→</span></button></section>
+
+    <section id="results" class="results hidden">
+      <div class="results-head"><div><p class="eyebrow">РЕЗУЛЬТАТЫ АНАЛИЗА</p><h2>Выявленные замечания</h2></div><div><button id="exportBtn" class="button ghost">⇩ Скачать отчёт</button><button id="printBtn" class="button primary small">Экспорт PDF</button></div></div>
+      <div id="summary" class="summary"></div>
+      <div id="findings" class="findings"></div>
+    </section>
+
+    <section id="history" class="history"><h3>История проверок</h3><p id="historyEmpty">Здесь появятся сохранённые результаты текущего сеанса.</p><div id="historyList"></div></section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="procurementModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><button id="closeModalBtn" class="modal-close" aria-label="Закрыть">×</button><p class="eyebrow">ПОДГОТОВКА ТЕХНИЧЕСКОЙ СПЕЦИФИКАЦИИ</p><h2 id="modalTitle">Предмет закупки</h2><p class="modal-description">Заполните параметры для более нейтральной и полной редакции ТС.</p><label>Наименование предмета закупки<input id="subjectName" type="text" placeholder="Например: Ноутбуки для сотрудников"></label><div class="modal-grid"><label>Код ЕНС ТРУ<input id="subjectCode" type="text" placeholder="Например: 2620110000"></label><label>Количество / объём<input id="subjectQuantity" type="text" placeholder="Например: 25 шт."></label></div><label>Цель и необходимый результат<textarea id="subjectNeed" placeholder="Опишите обязательные функции и задачи предмета закупки."></textarea></label><div class="modal-actions"><button id="saveSubjectBtn" class="button ghost">Сохранить</button><button id="improveBtn" class="button primary">Доработать ТС →</button></div></div></div>
+  <style>.procurement-card{margin-top:20px}.icon-box.amber{color:#b46d12;background:#fff3db}.procurement-card p{color:#6d7a8d;font-size:13px;margin:13px 0 0}.modal{position:fixed;inset:0;background:#1024408a;z-index:10;padding:24px;display:grid;place-items:center}.modal.hidden{display:none}.modal-box{position:relative;width:min(660px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:12px;padding:27px;box-shadow:0 22px 65px #08192d5b}.modal-description{font-size:13px;color:#6d7a8d;margin-bottom:20px}.modal label{display:block;font-size:12px;font-weight:650;color:#405269;margin:13px 0}.modal input,.modal textarea{display:block;width:100%;margin-top:6px;border:1px solid #d8e0ea;border-radius:7px;padding:10px 11px;font:13px inherit;font-weight:400;color:#182639;outline:0}.modal input:focus,.modal textarea:focus{border-color:#6f9de8;box-shadow:0 0 0 3px #eaf2ff}.modal textarea{height:96px}.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.modal-close{position:absolute;right:15px;top:13px;border:0;background:transparent;color:#66778c;font-size:27px;cursor:pointer}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:21px}@media(max-width:540px){.modal-grid{grid-template-columns:1fr}.modal-actions{flex-direction:column-reverse}.modal-actions .button{width:100%}}</style>
+  <script src="app.js"></script>
+</body>
+</html>
